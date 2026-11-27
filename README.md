@@ -43,12 +43,11 @@ WHERE  handle = 'churnika67';
 
 ```mermaid
 flowchart LR
-    A[📥 Ingest<br/>Airflow · Snowflake streams<br/>SHA-256 fingerprints] --> B{🛡️ Audit<br/>write-audit-publish<br/>dedup · quarantine}
-    B -- pass --> C[⚙️ Transform<br/>Spark · Iceberg · SQL]
-    B -- fail --> Q[(🚧 quarantine<br/>+ ingestion log)]
-    C --> D[🧠 Model<br/>PyTorch · LightGBM · RAG]
-    D --> E[🚀 Serve<br/>FastAPI · Streamlit · ONNX]
-    E -.feedback.-> A
+    A[📥 Ingest<br/>Airflow] --> B{🛡️ Audit<br/>WAP}
+    B -- pass --> C[⚙️ Transform<br/>Spark · SQL]
+    B -- fail --> Q[(🚧 Quarantine)]
+    C --> D[🧠 Model<br/>PyTorch]
+    D --> E[🚀 Serve<br/>FastAPI]
 ```
 
 <table>
